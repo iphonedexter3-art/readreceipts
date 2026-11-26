@@ -47,3 +47,7 @@ Admin > Codes: generate codes (shown once, stored hashed) and send them to buyer
 
 ## Security notes
 argon2id passwords, 7-day rotating-cookie sessions (httpOnly, secure, SameSite strict), custom-header CSRF check, rate limits, account lockout, CSP, audit log, admin 2FA. A paying user can still copy the decrypted engine from their own browser.
+
+## Phone-friendly deploy (no terminal needed on your machine)
+The server now builds `private/engine.enc` on first start (from `engine.src.js` + `ENGINE_KEY`) and creates the admin from `ADMIN_USER`/`ADMIN_PASS` if that user does not exist yet.
+Keep the GitHub repo PRIVATE (it contains `engine.src.js`). Set ADMIN_PASS on Render for the first deploy only, then delete it.
